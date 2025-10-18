@@ -1,0 +1,23 @@
+import requests
+
+api_url = "https://api-inference.huggingface.co/models/distilbert-base-uncased"
+
+headers = {
+    "Authorization": "PUT YOUR API KEY HERE"
+}
+
+text = "I love learning about AI! It's so fascinating."
+
+response = requests.post(api_url, headers=headers, json={"inputs": text})
+
+if response.status_code == 200:
+    try:
+        classification = response.json()
+        if isinstance(classification, list) and classification and isinstance(classification[0], dict):
+            print("Predicted label:", classification[0].get('label'))
+        else:
+            print("Response:", classification)
+    except ValueError:
+        print("Failed to decode JSON response")
+else:
+    print(f"Error: {response.status_code} - {response.text}")
